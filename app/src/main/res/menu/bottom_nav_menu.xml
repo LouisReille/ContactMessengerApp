@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Home Tab -->
+    <item
+        android:id="@+id/nav_home"
+        android:icon="@android:drawable/ic_menu_view"
+        android:title="@string/home" />
+
+    <!-- Contacts Tab -->
+    <item
+        android:id="@+id/nav_contacts"
+        android:icon="@android:drawable/ic_menu_agenda"
+        android:title="@string/contacts" />
+
+    <!-- Conversations Tab -->
+    <item
+        android:id="@+id/nav_conversations"
+        android:icon="@android:drawable/ic_dialog_email"
+        android:title="@string/conversations" />
+
+</menu>

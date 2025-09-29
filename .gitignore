@@ -1,0 +1,22 @@
+# Gradle
+.gradle/
+build/
+app/build/
+
+# Android Studio
+.idea/
+*.iml
+
+# Local config
+local.properties
+
+# Mac / OS files
+.DS_Store
+
+# Native builds
+.cxx/
+.externalNativeBuild/
+
+# Captures
+captures/
+

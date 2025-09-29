@@ -1,0 +1,64 @@
+<resources>
+    <!-- App name -->
+    <string name="app_name">ContactMessengerApp</string>
+
+    <string name="label_phone_with_value">Phone: %1$s</string>
+    <string name="label_email_with_value">Email: %1$s</string>
+    <string name="label_address_with_value">Address: %1$s</string>
+    <string name="label_notes_with_value">Notes: %1$s</string>
+
+    <!-- Toolbar titles -->
+    <string name="title_add_contact">Add Contact</string>
+    <string name="title_edit_contact">Edit Contact</string>
+    <string name="title_contact_details">Contact Details</string>
+
+    <string name="contacts">Contacts</string>
+    <string name="conversations">Conversations</string>
+    <string name="send_message">Send Message</string>
+    <string name="no_messages">No messages yet</string>
+    <string name="title_conversations">Conversations</string>
+    <string name="msg_permission_denied">Permission denied to send SMS.</string>
+    <string name="hint_type_message">Type a message</string>
+    <string name="button_send">Send</string>
+    <string name="msg_invalid_phone">Invalid phone number. Cannot send.</string>
+
+    <string name="view_contacts">View Contacts</string>
+    <string name="view_conversations">View Conversations</string>
+    <string name="home">Home</string>
+    <string name="no_message_yet">No message yet</string>
+    <string name="no_conversation">No conversation</string>
+
+    <string name="date_format">MM/dd/yyyy HH:mm</string>
+
+
+    <!-- Buttons -->
+    <string name="save_contact">Save Contact</string>
+    <string name="update_contact">Update Contact</string>
+    <string name="edit">Edit</string>
+    <string name="delete">Delete</string>
+    <string name="add_contact">Add Contact</string>
+
+    <!-- Field hints -->
+    <string name="hint_name">Name</string>
+    <string name="hint_phone">Phone</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_address">Address</string>
+    <string name="hint_notes">Notes</string>
+
+    <!-- Toast messages: Mandatory -->
+    <string name="msg_last_backgrounded">Last backgrounded at: %1$s</string>
+    <string name="color_red">Red</string>
+    <string name="color_green">Green</string>
+    <string name="color_blue">Blue</string>
+
+    <!-- Toast messages: User feedback -->
+    <string name="msg_name_phone_required">Name and phone are required</string>
+    <string name="msg_contact_saved">Contact saved!</string>
+    <string name="msg_failed_save">Failed to save contact</string>
+    <string name="msg_contact_updated">Contact updated!</string>
+    <string name="msg_update_failed">Update failed</string>
+    <string name="msg_contact_deleted">Contact deleted</string>
+    <string name="msg_failed_delete">Failed to delete contact</string>
+    <string name="msg_invalid_contact">Invalid contact</string>
+    <string name="msg_contact_not_found">Contact not found</string>
+</resources>

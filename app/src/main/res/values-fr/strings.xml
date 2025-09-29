@@ -1,0 +1,64 @@
+<resources>
+    <!-- Nom de l'application -->
+    <string name="app_name">ContactMessengerApp</string>
+
+    <string name="label_phone_with_value">Téléphone : %1$s</string>
+    <string name="label_email_with_value">Email : %1$s</string>
+    <string name="label_address_with_value">Adresse : %1$s</string>
+    <string name="label_notes_with_value">Notes : %1$s</string>
+
+    <!-- Titres de la barre d'outils -->
+    <string name="title_add_contact">Ajouter un contact</string>
+    <string name="title_edit_contact">Modifier le contact</string>
+    <string name="title_contact_details">Détails du contact</string>
+
+    <string name="contacts">Contacts</string>
+    <string name="conversations">Conversations</string>
+    <string name="title_conversations">Conversations</string>
+    <string name="send_message">Envoi Message</string>
+    <string name="no_messages">Aucun message pour l’instant</string>
+    <string name="msg_permission_denied">Permission refusée pour envoyer des SMS.</string>
+
+    <string name="hint_type_message">Écrire un message</string>
+    <string name="button_send">Envoyer</string>
+
+    <!-- Boutons -->
+    <string name="save_contact">Enregistrer le contact</string>
+    <string name="update_contact">Mettre à jour le contact</string>
+    <string name="edit">Modifier</string>
+    <string name="delete">Supprimer</string>
+    <string name="add_contact">Ajouter un contact</string>
+
+    <!-- Indices des champs -->
+    <string name="hint_name">Nom</string>
+    <string name="hint_phone">Téléphone</string>
+    <string name="hint_email">E-mail</string>
+    <string name="hint_address">Adresse</string>
+    <string name="hint_notes">Notes</string>
+    <string name="view_contacts">Voir les contacts</string>
+    <string name="view_conversations">Voir les conversations</string>
+    <string name="home">Maison</string>
+    <string name="no_message_yet">Pas de message</string>
+    <string name="no_conversation">Pas de conversation</string>
+    <string name="msg_invalid_phone">Numéro invalid</string>
+
+    <string name="date_format">dd/MM/yyyy HH:mm</string>
+
+
+
+    <!-- Messages Toast : Obligatoire -->
+    <string name="msg_last_backgrounded">Dernière mise en arrière-plan : %1$s</string>
+    <string name="color_red">Rouge</string>
+    <string name="color_green">Vert</string>
+    <string name="color_blue">Bleu</string>
+    <!-- Messages Toast : Retour utilisateur -->
+    <string name="msg_name_phone_required">Nom et téléphone sont obligatoires</string>
+    <string name="msg_contact_saved">Contact enregistré !</string>
+    <string name="msg_failed_save">Échec de l\'enregistrement du contact</string>
+    <string name="msg_contact_updated">Contact mis à jour !</string>
+    <string name="msg_update_failed">Échec de la mise à jour</string>
+    <string name="msg_contact_deleted">Contact supprimé</string>
+    <string name="msg_failed_delete">Échec de la suppression du contact</string>
+    <string name="msg_invalid_contact">Contact invalide</string>
+    <string name="msg_contact_not_found">Contact introuvable</string>
+</resources>
