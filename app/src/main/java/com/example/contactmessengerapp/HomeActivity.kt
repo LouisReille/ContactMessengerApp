@@ -16,6 +16,7 @@ import androidx.appcompat.widget.Toolbar
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.bottomnavigation.BottomNavigationView
+import android.view.ContextThemeWrapper
 
 class HomeActivity : AppCompatActivity() {
 
@@ -115,9 +116,30 @@ class HomeActivity : AppCompatActivity() {
     }
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+        // Inflate the menu normally
         menuInflater.inflate(R.menu.menu_main, menu)
+
+        // Force the text color of each item to black
+        menu?.let {
+            for (i in 0 until it.size()) {
+                val item = it.getItem(i)
+                val spannableTitle = android.text.SpannableString(item.title)
+                spannableTitle.setSpan(
+                    android.text.style.ForegroundColorSpan(
+                        resources.getColor(R.color.black, theme)
+                    ),
+                    0,
+                    spannableTitle.length,
+                    0
+                )
+                item.title = spannableTitle
+            }
+        }
+
         return true
     }
+
+
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         val color = when (item.itemId) {
