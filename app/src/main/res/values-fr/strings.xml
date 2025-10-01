@@ -41,6 +41,7 @@
     <string name="no_message_yet">Pas de message</string>
     <string name="no_conversation">Pas de conversation</string>
     <string name="msg_invalid_phone">Numéro invalid</string>
+    <string name="msg_emulator_no_sms">L\'envoi du SMS ne peut pas être pris en charge sur cet émulateur, message enregistré localement.</string>
 
     <string name="date_format">dd/MM/yyyy HH:mm</string>
 

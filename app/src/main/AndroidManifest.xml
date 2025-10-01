@@ -32,6 +32,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.ContactMessengerApp">
 
+        <!-- Launcher -->
         <activity
             android:name=".MainActivity"
             android:exported="true">
@@ -41,12 +42,37 @@
             </intent-filter>
         </activity>
 
-        <activity android:name=".HomeActivity" />
-        <activity android:name=".ConversationActivity" />
-        <activity android:name=".ConversationListActivity" />
-        <activity android:name=".ContactDetailsActivity" />
-        <activity android:name=".AddContactActivity" />
-        <activity android:name=".EditContactActivity" />
+        <activity
+            android:name=".HomeActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ConversationActivity"
+            android:exported="true">
+            <!-- Handle sms: and smsto: links -->
+            <intent-filter>
+                <action android:name="android.intent.action.SENDTO" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="sms" />
+                <data android:scheme="smsto" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ConversationListActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ContactDetailsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".AddContactActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".EditContactActivity"
+            android:exported="false" />
 
         <!-- SMS handling -->
         <receiver
@@ -57,6 +83,34 @@
                 <action android:name="android.provider.Telephony.SMS_RECEIVED" />
             </intent-filter>
         </receiver>
+
+        <!-- Required so app appears in default SMS app chooser -->
+        <service
+            android:name=".HeadlessSmsSendService"
+            android:permission="android.permission.BIND_TELEPHONY_SERVICE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.RESPOND_VIA_MESSAGE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="sms" />
+                <data android:scheme="smsto" />
+                <data android:scheme="mms" />
+                <data android:scheme="mmsto" />
+            </intent-filter>
+        </service>
+
+        <!-- Stub provider so system accepts app as SMS candidate -->
+        <provider
+            android:name=".StubSmsProvider"
+            android:authorities="com.example.contactmessengerapp.smsprovider"
+            android:permission="android.permission.READ_SMS"
+            android:exported="true"
+            android:grantUriPermissions="true">
+            <intent-filter>
+                <action android:name="android.intent.action.PROVIDER_CHANGED" />
+                <data android:scheme="content" android:host="sms" />
+            </intent-filter>
+        </provider>
 
     </application>
 </manifest>

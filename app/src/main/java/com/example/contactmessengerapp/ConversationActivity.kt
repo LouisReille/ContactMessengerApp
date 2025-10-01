@@ -72,7 +72,6 @@ class ConversationActivity : AppCompatActivity() {
         buttonSend.setOnClickListener {
             val text = inputMessage.text.toString().trim()
             if (text.isNotEmpty()) {
-                // 🔒 Validate phone number before sending
                 val normalized = MyApp.normalizePhone(phoneNumber)
                 if (normalized.isEmpty()) {
                     Toast.makeText(this, getString(R.string.msg_invalid_phone), Toast.LENGTH_SHORT).show()
@@ -86,10 +85,22 @@ class ConversationActivity : AppCompatActivity() {
 
                 try {
                     val smsManager = getSystemService(SmsManager::class.java)
-                    val parts = smsManager.divideMessage(text)
-                    smsManager.sendMultipartTextMessage(phoneNumber, null, parts, null, null)
+                    if (smsManager != null) {
+                        // Normal send path
+                        val parts = smsManager.divideMessage(text)
+                        smsManager.sendMultipartTextMessage(phoneNumber, null, parts, null, null)
+                    } else {
+                        // Emulator without SMS service
+                        Log.w("MSG_TRACE", "⚠️ SmsManager is null → emulator probably doesn't support sending")
+                        Toast.makeText(
+                            this,
+                            getString(R.string.msg_emulator_no_sms),
+                            Toast.LENGTH_LONG
+                        ).show()
 
+                    }
 
+                    // Always insert locally so conversation works
                     Thread {
                         dbHelper.insertMessage(contactId, text, isSent = true, timestamp = timestamp)
                         Log.d("MSG_TRACE", "Sent message INSERTED into DB: [contactId=$contactId] \"$text\" at $timestamp")
@@ -102,7 +113,7 @@ class ConversationActivity : AppCompatActivity() {
                         sendBroadcast(Intent(ACTION_MESSAGES_UPDATED).setPackage(packageName))
                     }.start()
                 } catch (e: Exception) {
-                    Toast.makeText(this, getString(R.string.msg_invalid_phone), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, "SMS failed: ${e.message}", Toast.LENGTH_SHORT).show()
                     Log.e("MSG_TRACE", "❌ Failed to send SMS to [$phoneNumber]", e)
                 }
             }

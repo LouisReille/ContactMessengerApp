@@ -47,6 +47,8 @@
 
     <!-- Toast messages: Mandatory -->
     <string name="msg_last_backgrounded">Last backgrounded at: %1$s</string>
+    <string name="msg_emulator_no_sms">SMS sending not supported on this emulator, message saved locally.</string>
+
     <string name="color_red">Red</string>
     <string name="color_green">Green</string>
     <string name="color_blue">Blue</string>

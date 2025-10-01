@@ -72,7 +72,7 @@ class MainActivity : AppCompatActivity() {
         checkAndRequestDefaultSmsApp()
     }
 
-    @SuppressLint("UnspecifiedRegisterReceiverFlag") // ✅ silence lint warning for pre-33 branch
+    @SuppressLint("UnspecifiedRegisterReceiverFlag")
     override fun onResume() {
         super.onResume()
         bottomNav.selectedItemId = R.id.nav_contacts
@@ -92,7 +92,6 @@ class MainActivity : AppCompatActivity() {
             sharedPrefs.edit().putBoolean(MyApp.KEY_SHOW_TOAST, false).apply()
         }
 
-        // ✅ Register receiver depending on API level
         val filter = IntentFilter(MyApp.ACTION_CONTACTS_UPDATED)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             registerReceiver(contactsUpdateReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
@@ -127,9 +126,15 @@ class MainActivity : AppCompatActivity() {
     private fun checkAndRequestDefaultSmsApp() {
         val defaultSmsApp = Telephony.Sms.getDefaultSmsPackage(this)
         if (defaultSmsApp != packageName) {
-            val intent = Intent(Telephony.Sms.Intents.ACTION_CHANGE_DEFAULT)
-            intent.putExtra(Telephony.Sms.Intents.EXTRA_PACKAGE_NAME, packageName)
-            startActivity(intent)
+            val prefs = getSharedPreferences(MyApp.PREFS, MODE_PRIVATE)
+            val alreadyAsked = prefs.getBoolean("askedDefaultSms", false)
+
+            if (!alreadyAsked) {
+                val intent = Intent(Telephony.Sms.Intents.ACTION_CHANGE_DEFAULT)
+                intent.putExtra(Telephony.Sms.Intents.EXTRA_PACKAGE_NAME, packageName)
+                startActivity(intent)
+                prefs.edit().putBoolean("askedDefaultSms", true).apply()
+            }
         }
     }
 }
